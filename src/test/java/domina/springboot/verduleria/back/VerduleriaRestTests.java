@@ -24,12 +24,12 @@ import net.minidev.json.JSONArray;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureTestDatabase
+// @DirtiesContext(classMode = ClassMode.AFTER_EACH_TEST_METHOD)
 public class VerduleriaRestTests {
 	@Autowired
 	TestRestTemplate restTemplate;
 	
 	@Test
-	@Order(2)
 	void consultarVerduras() {
 		ResponseEntity<String> response = restTemplate.getForEntity("/verduras", String.class);
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -43,7 +43,6 @@ public class VerduleriaRestTests {
 	}
 	
 	@Test
-	@Order(3)
 	void consultarTomateTest() {
 		ResponseEntity<String> response = restTemplate.getForEntity("/verduras/2001", String.class);
 
@@ -65,7 +64,7 @@ public class VerduleriaRestTests {
 	}
 
 	@Test
-	@Order(1)
+    @DirtiesContext
 	void crearRemolachaTest() {
 		Verdura remolacha = new Verdura(0, "Remolacha", 4.52, false);
 		ResponseEntity<Verdura> createResponse = restTemplate.postForEntity("/verduras", remolacha, Verdura.class);
